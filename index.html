@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 
 <head>
   <title>Yuheng Yang (杨宇恒) - Homepage</title>
@@ -13,22 +13,36 @@
 
   <link rel="canonical" href="https://wzsyyh.github.io/" />
 
+  <!-- Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wzsyyh.github.io/">
+  <meta property="og:title" content="Yuheng Yang (杨宇恒)">
+  <meta property="og:description" content="Research Engineer at Xiaomi LLM-Core Team; undergraduate at Westlake University. Working on Agents and LLMs.">
+  <meta property="og:image" content="https://wzsyyh.github.io/assets/img/avatar_480.jpg">
+  <meta name="twitter:card" content="summary">
+
   <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css
     integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
   <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
-
-  <!-- Base CSS (preserved) -->
-  <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-  <link rel="stylesheet" href="./assets/css/style-no-dark-mode_old.css">
-  <link rel="stylesheet" href="./assets/css/publications-no-dark-mode_old.css">
 
   <!-- Theme CSS -->
   <link rel="stylesheet" href="./assets/css/theme-claude.css">
@@ -44,7 +58,9 @@
         <a href="/">Home</a>
       </div>
       <div class="nav-right">
-        <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+        <a class="nav-link" href="blog/">Blog</a>
+        <a class="nav-link" href="assets/cv/YuhengYang_CV.pdf" target="_blank">CV</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode" aria-label="Toggle dark mode">
           <i class="fa-solid fa-moon"></i>
         </button>
       </div>
@@ -55,31 +71,44 @@
     <!-- Sidebar / Header -->
     <header class="sidebar">
       <div class="profile-card">
-        <a class="image avatar"><img src="assets/img/avatar.png" alt="avatar" onerror="this.src='assets/img/avatar.jpg'" /></a>
+        <a class="image avatar"><img src="assets/img/avatar_480.jpg" alt="Yuheng Yang" width="200" height="200" /></a>
 
         <h1 class="site-name">Yuheng Yang</h1>
+        <p class="site-name-cn">杨宇恒</p>
 
-        <p class="site-email">yangyuheng [at] westlake.edu.cn</p>
+        <p class="site-tagline">
+          <span>Research Engineer, Xiaomi LLM-Core</span>
+          <span>Undergraduate, Westlake University</span>
+        </p>
 
         <div class="social-icons">
-          <a href="mailto:yangyuheng@westlake.edu.cn" title="Email">
+          <a href="mailto:yangyuheng@westlake.edu.cn" title="Email" aria-label="Email">
             <i class="fa-solid fa-envelope"></i>
           </a>
-          <a href="https://scholar.google.com/citations?user=BlTtSUkAAAAJ&hl=zh-CN" title="Google Scholar">
+          <a href="https://scholar.google.com/citations?user=BlTtSUkAAAAJ&hl=zh-CN" title="Google Scholar" aria-label="Google Scholar">
             <i class="ai ai-google-scholar"></i>
           </a>
-          <a href="https://github.com/wzsyyh" title="GitHub">
+          <a href="https://github.com/wzsyyh" title="GitHub" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>
           </a>
-          <a href="https://www.linkedin.com/in/yangyuheng/" title="LinkedIn">
+          <a href="https://www.linkedin.com/in/yangyuheng/" title="LinkedIn" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin"></i>
           </a>
-          <a href="https://wzsyyh-github-io.vercel.app/" title="Blog">
-            <i class="fa-solid fa-rss"></i>
+          <a href="https://www.xiaohongshu.com/user/profile/66d5cf65000000001d0222ee" title="Xiaohongshu" aria-label="Xiaohongshu">
+            <svg class="icon-xiaohongshu" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></svg>
           </a>
         </div>
 
       </div>
+
+      <nav class="side-nav" aria-label="Sections">
+        <a href="#about-me">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </nav>
     </header>
 
     <!-- Main Content -->
@@ -93,9 +122,12 @@
 
           <p>Currently, I am a Research Engineer at <a href="https://mimo.xiaomi.com/">Xiaomi LLM-Core Team</a>, working on the MiMo series — most recently <a href="https://mimo.xiaomi.com/mimo-v2-6">MiMo-V2.6</a>, which we just <a href="https://huggingface.co/collections/XiaomiMiMo/mimo-v26">open-sourced</a>. Previously, I interned at UIUC with <a href="https://jiaxuan.web.illinois.edu/">Prof. <strong>Jiaxuan You</strong></a> and at UC Merced with <a href="https://wangywust.github.io/">Prof. <strong>Yiwei Wang</strong></a>. I have also been a member of the <a href="https://github.com/Westlake-AGI-Lab">Westlake AGI Lab</a> since 2024, advised by <a href="https://icoz69.github.io/">Prof. <strong>Chi Zhang</strong></a>.</p>
 
-          <p class="opportunity-note"><strong>Open to collaborations:</strong> I am always interested in potential research collaborations. Please feel free to reach out via email.</p>
+          <p class="opportunity-note"><strong>Open to collaborations:</strong> I am always interested in potential research collaborations. Please feel free to reach out via <a href="mailto:yangyuheng@westlake.edu.cn">email</a>.</p>
 
-          <p><strong><a href="assets/cv/YuhengYang_CV.pdf" target="_blank">Download my CV</a></strong> (Updated: October 2026)</p>
+          <div class="cv-row">
+            <a class="btn-cv" href="assets/cv/YuhengYang_CV.pdf" target="_blank"><i class="fa-solid fa-file-arrow-down"></i> Download my CV</a>
+            <span class="cv-updated">Updated: October 2026</span>
+          </div>
         </div>
       </div>
 
@@ -103,13 +135,13 @@
       <div class="section" id="education">
         <h3 class="section-title">Education</h3>
         <div class="section-body">
-          <div class="card">
+          <div class="exp-list">
             <div class="experience-item">
               <img src="assets/img/westlake_logo.png" alt="Westlake University" class="institution-logo">
               <div class="experience-content">
-                <p class="exp-title"><strong>Westlake University</strong></p>
+                <p class="exp-title">Westlake University</p>
                 <p class="exp-detail">Bachelor of Science in Artificial Intelligence</p>
-                <p class="exp-period">2024 - 2028</p>
+                <p class="exp-period">2024 – 2028</p>
               </div>
             </div>
           </div>
@@ -120,51 +152,56 @@
       <div class="section" id="experience">
         <h3 class="section-title">Experience</h3>
         <div class="section-body">
+          <div class="exp-list timeline collapsed" id="expList">
 
-          <div class="card timeline-item">
             <div class="experience-item">
               <img src="assets/img/xiaomi_logo.png" alt="Xiaomi" class="institution-logo">
               <div class="experience-content">
-                <p class="exp-title"><strong>Xiaomi LLM-Core Team</strong></p>
+                <p class="exp-title">Xiaomi LLM-Core Team</p>
                 <p class="exp-detail">Research Engineer</p>
-                <p class="exp-period">July 2026 - Present</p>
+                <p class="exp-period">July 2026 – Present</p>
               </div>
             </div>
-          </div>
 
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/uiuc_logo.png" alt="UIUC" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>University of Illinois Urbana-Champaign</strong></p>
-                <p class="exp-detail">Research Intern</p>
-                <p class="exp-period">November 2025 - July 2026</p>
+            <div class="exp-more" id="expMore">
+              <div class="exp-more-inner">
+
+                <div class="experience-item">
+                  <img src="assets/img/uiuc_logo.png" alt="UIUC" class="institution-logo">
+                  <div class="experience-content">
+                    <p class="exp-title">University of Illinois Urbana-Champaign</p>
+                    <p class="exp-detail">Research Intern</p>
+                    <p class="exp-period">November 2025 – July 2026</p>
+                  </div>
+                </div>
+
+                <div class="experience-item">
+                  <img src="assets/img/ucmerced_logo.png" alt="UC Merced" class="institution-logo">
+                  <div class="experience-content">
+                    <p class="exp-title">University of California, Merced</p>
+                    <p class="exp-detail">Research Intern</p>
+                    <p class="exp-period">May 2025 – October 2025</p>
+                  </div>
+                </div>
+
+                <div class="experience-item">
+                  <img src="assets/img/westlake_logo.png" alt="Westlake University" class="institution-logo">
+                  <div class="experience-content">
+                    <p class="exp-title">AGI Lab, Westlake University</p>
+                    <p class="exp-detail">Undergraduate Research Assistant</p>
+                    <p class="exp-period">August 2024 – Present</p>
+                  </div>
+                </div>
+
               </div>
             </div>
+
           </div>
 
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/ucmerced_logo.png" alt="UC Merced" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>University of California, Merced</strong></p>
-                <p class="exp-detail">Research Intern</p>
-                <p class="exp-period">May 2025 - October 2025</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/westlake_logo.png" alt="Westlake University" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>AGI Lab, Westlake University</strong></p>
-                <p class="exp-detail">Undergraduate Research Assistant</p>
-                <p class="exp-period">August 2024 - Present</p>
-              </div>
-            </div>
-          </div>
-
+          <button class="exp-toggle" id="expToggle" type="button" aria-expanded="false" aria-controls="expMore">
+            <span class="exp-toggle-label">Show more</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
         </div>
       </div>
 
@@ -172,16 +209,32 @@
       <div class="section" id="projects">
         <h3 class="section-title">Projects</h3>
         <div class="section-body">
-          <div class="card project-card">
-            <a href="https://auto-slides.github.io/" style="font-weight: 500">Auto-Slides</a> <a href="https://github.com/Westlake-AGI-Lab/Auto-Slides" target="_blank" style="text-decoration: none; margin-left: 8px;"><img src="https://img.shields.io/github/stars/Westlake-AGI-Lab/Auto-Slides?style=social&logo=github" alt="GitHub stars" style="vertical-align: middle;"></a>: An interactive multi-agent system for creating and customizing research presentations from academic papers, leveraging cognitive science principles and interactive optimization.
-          </div>
+          <div class="project-grid">
 
-          <div class="card project-card">
-            <a href="https://wzsyyh.github.io/luka-homepage-template/" style="font-weight: 500">Luka Homepage Template</a> <a href="https://github.com/wzsyyh/luka-homepage-template" target="_blank" style="text-decoration: none; margin-left: 8px;"><img src="https://img.shields.io/github/stars/wzsyyh/luka-homepage-template?style=social&logo=github" alt="GitHub stars" style="vertical-align: middle;"></a>: A warm, minimal, responsive academic homepage template — the template behind this site.
-          </div>
+            <div class="project-card featured">
+              <div class="project-head">
+                <a class="project-title" href="https://auto-slides.github.io/">Auto-Slides</a>
+                <a class="star-chip" href="https://github.com/Westlake-AGI-Lab/Auto-Slides" target="_blank" rel="noopener" data-repo="Westlake-AGI-Lab/Auto-Slides" title="GitHub repository" aria-label="Auto-Slides on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">An interactive multi-agent system for creating and customizing research presentations from academic papers, leveraging cognitive science principles and interactive optimization.</p>
+            </div>
 
-          <div class="card project-card">
-            <a href="https://wzsyyh.github.io/SpeaKoach/" style="font-weight: 500">SpeaKoach</a> <a href="https://github.com/wzsyyh/SpeaKoach" target="_blank" style="text-decoration: none; margin-left: 8px;"><img src="https://img.shields.io/github/stars/wzsyyh/SpeaKoach?style=social&logo=github" alt="GitHub stars" style="vertical-align: middle;"></a>: A private speaking coach that actually listens: it talks back in character, scores every phoneme, and highlights the sounds that gave you away.
+            <div class="project-card">
+              <div class="project-head">
+                <a class="project-title" href="https://wzsyyh.github.io/luka-homepage-template/">Luka Homepage Template</a>
+                <a class="star-chip" href="https://github.com/wzsyyh/luka-homepage-template" target="_blank" rel="noopener" data-repo="wzsyyh/luka-homepage-template" title="GitHub repository" aria-label="Luka Homepage Template on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">A warm, minimal, responsive academic homepage template — the template behind this site.</p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <a class="project-title" href="https://wzsyyh.github.io/SpeaKoach/">SpeaKoach</a>
+                <a class="star-chip" href="https://github.com/wzsyyh/SpeaKoach" target="_blank" rel="noopener" data-repo="wzsyyh/SpeaKoach" title="GitHub repository" aria-label="SpeaKoach on GitHub"><i class="fa-brands fa-github"></i><span class="star-count" hidden><i class="fa-solid fa-star"></i><span class="star-num"></span></span></a>
+              </div>
+              <p class="project-desc">A private speaking coach that actually listens: it talks back in character, scores every phoneme, and highlights the sounds that gave you away.</p>
+            </div>
+
           </div>
         </div>
       </div>
@@ -194,40 +247,40 @@
             <ol class="bibliography">
 
               <li>
-                <div class="pub-row">
-                  <div class="pub-content">
-                    <div class="title">MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</div>
-                    <div class="author">Xiaomi LLM-Core Team</div>
-                    <div class="periodical"><em><strong>Technical Report</strong>, 2026</em></div>
-                    <div class="links">
-                      <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf">Paper</a> / <a href="https://mimo.xiaomi.com/mimo-v2-6">Blog</a> / <a href="https://huggingface.co/collections/XiaomiMiMo/mimo-v26">Weights</a>
-                    </div>
+                <div class="pub-content">
+                  <div class="title">MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</div>
+                  <div class="author">Xiaomi LLM-Core Team</div>
+                  <div class="links">
+                    <span class="venue-badge">Tech Report</span>
+                    <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf"><i class="fa-solid fa-file-lines"></i>Paper</a>
+                    <a href="https://mimo.xiaomi.com/mimo-v2-6"><i class="fa-solid fa-pen-nib"></i>Blog</a>
+                    <a href="https://huggingface.co/collections/XiaomiMiMo/mimo-v26"><i class="fa-solid fa-cube"></i>Weights</a>
                   </div>
                 </div>
               </li>
 
               <li>
-                <div class="pub-row">
-                  <div class="pub-content">
-                    <div class="title">Probing the Knowledge Boundary: An Interactive Agentic Framework for Deep Knowledge Extraction</div>
-                    <div class="author"><strong>Yuheng Yang</strong>, <a href="https://zhusq20.github.io/">Siqi Zhu</a>, <a href="https://ft2023.github.io/taofeng.github.io/">Tao Feng</a>, <a href="https://www.mit.edu/~geliu/">Ge Liu</a>, <a href="https://jiaxuan.web.illinois.edu/">Jiaxuan You</a></div>
-                    <div class="periodical"><em><strong>ICML 2026</strong></em></div>
-                    <div class="links">
-                      <a href="https://arxiv.org/abs/2602.00959">Paper</a> / <a href="https://github.com/ulab-uiuc/KnowledgeExtraction">Code</a> / <a href="https://ulab-uiuc.github.io/KnowledgeExtraction/">Project</a>
-                    </div>
+                <div class="pub-content">
+                  <div class="title">Probing the Knowledge Boundary: An Interactive Agentic Framework for Deep Knowledge Extraction</div>
+                  <div class="author"><strong>Yuheng Yang</strong>, <a href="https://zhusq20.github.io/">Siqi Zhu</a>, <a href="https://ft2023.github.io/taofeng.github.io/">Tao Feng</a>, <a href="https://www.mit.edu/~geliu/">Ge Liu</a>, <a href="https://jiaxuan.web.illinois.edu/">Jiaxuan You</a></div>
+                  <div class="links">
+                    <span class="venue-badge">ICML 2026</span>
+                    <a href="https://arxiv.org/abs/2602.00959"><i class="fa-solid fa-file-lines"></i>Paper</a>
+                    <a href="https://github.com/ulab-uiuc/KnowledgeExtraction"><i class="fa-solid fa-code"></i>Code</a>
+                    <a href="https://ulab-uiuc.github.io/KnowledgeExtraction/"><i class="fa-solid fa-globe"></i>Project</a>
                   </div>
                 </div>
               </li>
 
               <li>
-                <div class="pub-row">
-                  <div class="pub-content">
-                    <div class="title">Auto-Slides: An Interactive Multi-Agent System for Creating and Customizing Research Presentations</div>
-                    <div class="author"><strong>Yuheng Yang</strong>, <a href="https://jwj1342.github.io/">Wenjia Jiang</a>, Yang Wang, <a href="https://wangywust.github.io/">Yiwei Wang</a>, <a href="https://icoz69.github.io/">Chi Zhang</a></div>
-                    <div class="periodical"><em><strong>ICME 2026</strong></em></div>
-                    <div class="links">
-                      <a href="https://arxiv.org/abs/2509.11062">Paper</a> / <a href="https://github.com/Westlake-AGI-Lab/Auto-Slides">Code</a> / <a href="https://auto-slides.github.io/">Project</a>
-                    </div>
+                <div class="pub-content">
+                  <div class="title">Auto-Slides: An Interactive Multi-Agent System for Creating and Customizing Research Presentations</div>
+                  <div class="author"><strong>Yuheng Yang</strong>, <a href="https://jwj1342.github.io/">Wenjia Jiang</a>, Yang Wang, <a href="https://wangywust.github.io/">Yiwei Wang</a>, <a href="https://icoz69.github.io/">Chi Zhang</a></div>
+                  <div class="links">
+                    <span class="venue-badge">ICME 2026</span>
+                    <a href="https://arxiv.org/abs/2509.11062"><i class="fa-solid fa-file-lines"></i>Paper</a>
+                    <a href="https://github.com/Westlake-AGI-Lab/Auto-Slides"><i class="fa-solid fa-code"></i>Code</a>
+                    <a href="https://auto-slides.github.io/"><i class="fa-solid fa-globe"></i>Project</a>
                   </div>
                 </div>
               </li>
@@ -274,47 +327,11 @@
   </div>
 
   <script src="./assets/js/scale.fix.js"></script>
+  <script src="./assets/js/theme.js"></script>
   <script>
     (function() {
-      // Theme Management
-      const themeToggle = document.getElementById('themeToggle');
-      const icon = themeToggle.querySelector('i');
-
-      function setTheme(isDark) {
-        if (isDark) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          icon.classList.replace('fa-moon', 'fa-sun');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-          icon.classList.replace('fa-sun', 'fa-moon');
-          localStorage.setItem('theme', 'light');
-        }
-      }
-
-      // Initial theme setup
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        setTheme(true);
-      } else {
-        setTheme(false);
-      }
-
-      themeToggle.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        setTheme(!isDark);
-      });
-
-      // Listen for system theme changes if no saved preference
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('theme')) {
-          setTheme(e.matches);
-        }
-      });
-
       // Intersection Observer for fade-in animations
+      const sections = document.querySelectorAll('.section');
       if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
@@ -325,10 +342,82 @@
           });
         }, { threshold: 0.1 });
 
-        document.querySelectorAll('.section').forEach(function(el) {
+        sections.forEach(function(el) {
           observer.observe(el);
         });
+      } else {
+        sections.forEach(function(el) {
+          el.classList.add('visible');
+        });
       }
+
+      // Experience: only the latest entry is shown until expanded
+      const expList = document.getElementById('expList');
+      const expToggle = document.getElementById('expToggle');
+      const expLabel = expToggle.querySelector('.exp-toggle-label');
+      const expHiddenCount = expList.querySelectorAll('.exp-more .experience-item').length;
+
+      function setExpanded(expanded) {
+        expList.classList.toggle('collapsed', !expanded);
+        expToggle.setAttribute('aria-expanded', expanded);
+        expLabel.textContent = expanded ? 'Show less' : 'Show ' + expHiddenCount + ' more';
+      }
+
+      setExpanded(false);
+      expToggle.addEventListener('click', () => {
+        setExpanded(expList.classList.contains('collapsed'));
+      });
+
+      // Sidebar nav: highlight the section currently being read
+      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+
+      function updateActiveNav() {
+        ticking = false;
+        let current = 0;
+        navTargets.forEach((el, i) => {
+          if (el.getBoundingClientRect().top <= 140) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = navTargets.length - 1;
+        }
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+
+      // GitHub star counts; the chip stays a plain GitHub link if the lookup fails
+      document.querySelectorAll('.star-chip[data-repo]').forEach((chip) => {
+        const key = 'stars:' + chip.dataset.repo;
+
+        function show(value) {
+          chip.querySelector('.star-num').textContent = value;
+          chip.querySelector('.star-count').hidden = false;
+        }
+
+        let cached = null;
+        try { cached = sessionStorage.getItem(key); } catch (e) {}
+        if (cached) {
+          show(cached);
+          return;
+        }
+
+        fetch('https://img.shields.io/github/stars/' + chip.dataset.repo + '.json')
+          .then((res) => res.ok ? res.json() : Promise.reject())
+          .then((data) => {
+            if (!/^[\d.]+k?$/i.test(data.value)) return;
+            show(data.value);
+            try { sessionStorage.setItem(key, data.value); } catch (e) {}
+          })
+          .catch(() => {});
+      });
     })();
   </script>
 

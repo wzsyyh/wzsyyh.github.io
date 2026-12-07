@@ -202,10 +202,18 @@ body.theme-claude .sidebar {
   top: 60px; /* 为顶栏留出空间 */
   height: calc(100vh - 60px);
   overflow-y: auto;
+  scrollbar-width: none;
   text-align: center;
   box-sizing: border-box;
-  padding: 52px 0 24px;
+  /* 侧栏完整显示需要约 824px 的窗口高度；窗口更矮时，把差值按比例
+     分摊到头像和各处间距上，让侧栏始终一屏放下、不出现独立滚动 */
+  --sidebar-squeeze: clamp(0px, 824px - 100vh, 170px);
+  padding: calc(52px - var(--sidebar-squeeze) * 0.2) 0 calc(24px - var(--sidebar-squeeze) * 0.08);
   z-index: 100;
+}
+
+body.theme-claude .sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 body.theme-claude .profile-card {
@@ -214,13 +222,13 @@ body.theme-claude .profile-card {
 }
 
 body.theme-claude .image.avatar {
-  margin: 0 auto 26px;
+  margin: 0 auto calc(26px - var(--sidebar-squeeze) * 0.07);
   display: block;
 }
 
 body.theme-claude .image.avatar img {
-  width: 200px;
-  height: 200px;
+  width: calc(200px - var(--sidebar-squeeze) * 0.5);
+  height: calc(200px - var(--sidebar-squeeze) * 0.5);
   border-radius: 50%;
   display: block;
   margin: 0 auto;
@@ -299,8 +307,8 @@ body.theme-claude .side-nav {
   flex-direction: column;
   gap: 2px;
   width: 176px;
-  margin: 30px auto 0;
-  padding-top: 22px;
+  margin: calc(30px - var(--sidebar-squeeze) * 0.09) auto 0;
+  padding-top: calc(22px - var(--sidebar-squeeze) * 0.06);
   border-top: 1px solid var(--claude-hairline);
 }
 
@@ -823,23 +831,14 @@ body.theme-claude .template-credit {
 }
 
 /* --- Responsive --- */
-@media (max-height: 760px) and (min-width: 1081px) {
+/* 窗口非常矮时收起章节导航，剩余高度留给头像和个人信息 */
+@media (max-height: 653px) and (min-width: 1081px) {
   body.theme-claude .sidebar {
-    padding-top: 32px;
-  }
-
-  body.theme-claude .image.avatar {
-    margin-bottom: 18px;
-  }
-
-  body.theme-claude .image.avatar img {
-    width: 140px;
-    height: 140px;
+    --sidebar-squeeze: clamp(0px, (550px - 100vh) * 1.18, 170px);
   }
 
   body.theme-claude .side-nav {
-    margin-top: 20px;
-    padding-top: 14px;
+    display: none;
   }
 }
 
@@ -857,6 +856,7 @@ body.theme-claude .template-credit {
   }
 
   body.theme-claude .sidebar {
+    --sidebar-squeeze: 0px;
     width: 100%;
     position: static;
     height: auto;
